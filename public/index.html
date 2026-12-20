@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>书柜 · 私人书架</title>
+  <link rel="icon" href="/bookcase/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/bookcase/assets/style.css">
+  <script type="module" src="/bookcase/assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#shelfTitle">跳到书架</a>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+
+  <main class="shell">
+    <header class="masthead">
+      <div class="brand">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>她的私人书架</p>
+        <h1>书柜<span class="title-mark">。</span></h1>
+        <p class="lede">她挑想读的段落，书签自己记住。<br><span class="lede-soft">要不要把她想读的新书递过去，由你点头。</span></p>
+      </div>
+
+      <aside class="reading-card" aria-label="阅读总开关">
+        <div class="reading-copy">
+          <p class="control-label">让她自己翻书</p>
+          <p class="control-hint" id="readingHint">书柜开着，她可以接着上次读。</p>
+        </div>
+        <button class="switch" id="readingToggle" type="button" role="switch" aria-checked="true" aria-label="让她自己翻书">
+          <span class="switch-track"><span class="switch-knob"></span></span>
+        </button>
+      </aside>
+    </header>
+
+    <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+
+    <section class="shelf-section" aria-labelledby="shelfTitle">
+      <div class="section-heading">
+        <div class="heading-main">
+          <span class="section-num" aria-hidden="true">01</span>
+          <div>
+            <p class="section-kicker">她的书签，停在哪一页</p>
+            <h2 id="shelfTitle">她的书架</h2>
+          </div>
+        </div>
+        <div class="heading-side">
+          <p class="section-meta" id="shelfMeta">正在打开书柜…</p>
+          <button class="refresh" id="refresh" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.35 6.15"/><path d="M20 4v7h-7"/></svg>
+            <span>刷新</span>
+          </button>
+        </div>
+      </div>
+      <div class="shelf-grid" id="shelf" aria-live="polite"></div>
+      <div class="empty" id="shelfEmpty" hidden>
+        <h3>书架还是空的</h3>
+        <p>把要读的 UTF-8 TXT 放进本地书库目录，刷新后就会出现在这里。</p>
+      </div>
+    </section>
+
+    <section class="rec-section" aria-labelledby="recTitle">
+      <div class="section-heading">
+        <div class="heading-main">
+          <span class="section-num" aria-hidden="true">02</span>
+          <div>
+            <p class="section-kicker">你递过去，她表态，你来决定</p>
+            <h2 id="recTitle">推荐收件箱</h2>
+          </div>
+        </div>
+        <div class="heading-side">
+          <p class="section-meta">只有你能点同意</p>
+        </div>
+      </div>
+      <p class="rec-lede">把书名和 GitHub 上单个公开 TXT 文件的链接推荐给她，等她记下并说感兴趣后，你点同意并加入书柜，书柜才下载校验入库。其他网址只留作线索。</p>
+      <div class="rec-list" id="recommendations" aria-live="polite"></div>
+      <div class="empty rec-empty" id="recEmpty" hidden>
+        <svg viewBox="0 0 64 64" width="58" height="58" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 13h26a8 8 0 0 1 8 8v30H23a8 8 0 0 1-8-8V13Z"/><path d="M15 43a8 8 0 0 1 8-8h26"/><path d="M25 23h13M25 29h9"/><path d="m46 8 1.4 3.6L51 13l-3.6 1.4L46 18l-1.4-3.6L41 13l3.6-1.4L46 8Z"/></svg>
+        <h3>推荐收件箱还是空的</h3>
+        <p>把想让她看的书发给她，再告诉她你为什么觉得她会喜欢。等她记下、表态，这里才会有需要你点头的事。</p>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <p>独立书柜 · 数据只留在这台电脑</p>
+      <p id="lastUpdated" aria-live="off"></p>
+    </footer>
+  </main>
+
+  <noscript>
+    <div class="noscript">书柜页面需要允许运行自己的脚本，才能读取本机进度和推荐。</div>
+  </noscript>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# dsh-bookcase bundle patch: mounts the independent bookcase plugin into a profile.
+# This repository creates the patch only. The live profile has NOT been changed.
+- insert:
+    - id: bookcase
+      name: 'dsh-bookcase'

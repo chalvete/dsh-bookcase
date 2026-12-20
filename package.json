@@ -1,0 +1,54 @@
+{
+  "name": "dsh-bookcase",
+  "version": "0.1.0",
+  "description": "给 DSH 里的 AI 角色一个独立的书柜：读本地 TXT、保存书签、写自己的感想与批注；主人在左栏书架页管理推荐、心愿、预算和回收站。",
+  "type": "module",
+  "main": "./lib/plugin.js",
+  "license": "MIT",
+  "author": "chalvete",
+  "homepage": "https://github.com/chalvete/dsh-bookcase#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chalvete/dsh-bookcase.git"
+  },
+  "bugs": {
+    "url": "https://github.com/chalvete/dsh-bookcase/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "dsh",
+    "deepseek-harness",
+    "bookcase",
+    "reader",
+    "ai-companion",
+    "reading"
+  ],
+  "exports": {
+    ".": "./lib/plugin.js",
+    "./library": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "public",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.5.0",
+    "dsh": ">=0.3.0-rc.4 <0.4.0-0"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  }
+}
